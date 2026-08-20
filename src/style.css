@@ -1,0 +1,226 @@
+/* Reset and Base Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* Header & Search Bar */
+header {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  letter-spacing: -1px;
+
+  /* Gradient text effect */
+  background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Glowing drop shadow */
+  filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="search"] {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input[type="search"]:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+button[type="submit"] {
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  border: none;
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+button[type="submit"]:hover {
+  background-color: #7dd3fc;
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* Main Container */
+main {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Weather Card */
+.weather-card {
+  width: 100%;
+  background-color: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hide weather card when empty or loading (controlled by your JS) */
+.weather-card.hidden {
+  display: none;
+}
+
+#location {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-transform: capitalize;
+}
+
+/* Temperature Section */
+.temperature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+#temp {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#unit {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
+#switch {
+  margin-left: 0.75rem;
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#switch:hover {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+/* Condition & Details */
+#condition {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  text-transform: capitalize;
+  margin-bottom: 1.25rem;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  background-color: #0f172a;
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.weather-details span {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+/* Weather Icon */
+.weather-card img {
+  width: 300px;
+  height: 230px;
+  flex: 1;
+  min-height: 0;
+
+  object-fit: cover;
+}
+
+/* Hide broken image icon when src="#" */
+.weather-card img[src="#"],
+.weather-card img:not([src]) {
+  display: none;
+}
+
+/* Loading Spinner */
+#loader {
+  display: none; /* Toggle to 'block' in JS when fetching */
+  width: 48px;
+  height: 48px;
+  border: 5px solid #334155;
+  border-bottom-color: #38bdf8;
+  border-radius: 50%;
+  animation: rotation 1s linear infinite;
+  margin: 2rem 0;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
