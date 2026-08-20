@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="index.js" type="module"></script>
+    <link href="style.css" rel="stylesheet" />
+    <title>Weather</title>
+  <script defer src="bundle.js"></script></head>
+  <body>
+    <header>
+      <h1>Giphy-Weather</h1>
+      <search>
+        <form>
+          <input
+            type="search"
+            id="search"
+            name="q"
+            placeholder="Enter Location"
+            aria-label="Enter location"
+          />
+          <button type="submit">Search</button>
+        </form>
+      </search>
+    </header>
+    <main>
+      <div id="loader"></div>
+
+      <div class="weather-card">
+        <h2 id="location"></h2>
+
+        <div class="temperature">
+          <span id="temp">--</span>
+          <span id="unit">°F</span>
+          <button id="switch">Switch to °C</button>
+        </div>
+
+        <p id="condition">--</p>
+
+        <div class="weather-details">
+          <p>Humidity: <span id="humidity">--</span>%</p>
+          <p>Wind Speed: <span id="wind">--</span> mph</p>
+        </div>
+
+        <img src="#" alt="Weather condition" />
+      </div>
+    </main>
+  </body>
+</html>
